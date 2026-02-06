@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#111111" />
+  <title>Meteo Outdoor</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <header class="top">
+    <div>
+      <div class="title">Meteo Outdoor</div>
+      <div class="subtitle" id="updated">—</div>
+    </div>
+
+    <select id="locationSelect" class="select"></select>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <div class="cardTitle">Agora</div>
+      <div class="now" id="now">
+        <div class="nowRow">
+          <div class="big" id="nowTemp">—</div>
+          <div class="muted" id="nowFeels"></div>
+        </div>
+
+        <div class="kv">
+          <div class="k">Vento</div><div class="v" id="nowWind">—</div>
+          <div class="k">Rajadas</div><div class="v" id="nowGust">—</div>
+          <div class="k">Direção</div><div class="v inline">
+            <span id="nowDirTxt">—</span>
+            <span class="arrow" id="nowArrow" aria-label="Direção do vento"></span>
+          </div>
+          <div class="k">Chuva</div><div class="v" id="nowRain">—</div>
+          <div class="k">Prob.</div><div class="v" id="nowPop">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cardTitle">Melhor janela (2h nas próximas 24h)</div>
+      <div id="bestWindow" class="best">—</div>
+      <div class="muted small">
+        Heurística: privilegia menos chuva + menos rajadas (podes mudar depois).
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cardTitle">Sugestão de sentido</div>
+      <div id="windSuggestion" class="best">—</div>
+      <div class="muted small">Baseado na direção do vento “agora (hora mais próxima)”.</div>
+    </section>
+
+    <section class="card">
+      <div class="cardTitle">Alertas (sem notificações)</div>
+      <div id="alerts" class="alerts">—</div>
+      <div class="muted small">
+        Por defeito: chuva iminente (Próx. 2h) e rajadas fortes (Próx. 2h).
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cardTitle">Próximas 8h</div>
+      <div class="tableWrap">
+        <table class="tbl" id="table8"></table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cardTitle row">
+        <span>Próximas 48h</span>
+        <button class="btn" id="toggle48" type="button">Mostrar</button>
+      </div>
+      <div class="tableWrap hidden" id="wrap48">
+        <table class="tbl" id="table48"></table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cardTitle">Estado da fonte</div>
+      <div class="muted" id="source">—</div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
